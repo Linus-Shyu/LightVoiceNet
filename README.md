@@ -4,6 +4,13 @@ A macOS voice controller for a Xiaomi screen light. A small PyTorch CNN classifi
 “Turn on the light”, “Turn off the light” and unrelated audio locally. SwiftUI
 shows input levels, predictions and the device's confirmed power state.
 
+**[Read the build log (中文) · 从声音到开灯](https://linusshyu.dev/2027/01/01/Light/)** · [Portfolio](https://linusshyu.dev/portfolio/#lightvoicenet)
+
+Why did an unrelated recording score 64.15% for “ON”? The article follows the
+signal from a microphone through 64 Mel filters and a 25,827-parameter CNN to
+the decision to leave the light alone. It includes the training curve and
+the SwiftUI integration.
+
 This is the daily-use source distribution. It contains no personal recordings,
 pretrained weights, research datasets, account credentials or device configuration.
 Train a baseline locally before launching the app.
