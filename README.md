@@ -11,11 +11,30 @@ signal from a microphone through 64 Mel filters and a 25,827-parameter CNN to
 the decision to leave the light alone. It includes the training curve and
 the SwiftUI integration.
 
-This is the daily-use source distribution. It contains no personal recordings,
-pretrained weights, research datasets, account credentials or device configuration.
-Train a baseline locally before launching the app.
+## Try the pretrained model
 
-## Quick start
+[Download daily v1 · Safetensors](https://github.com/Linus-Shyu/LightVoiceNet/releases/download/daily-v1/LightVoiceNet-daily-v1.zip) · [Model card and WAV example](https://github.com/Linus-Shyu/LightVoiceNet/releases/tag/daily-v1)
+
+Each of the three CommandNet checkpoints has 25,827 parameters. The primary
+classifier handles ordinary inputs. Two optional checks handle uncertain
+predictions, including a specialist for the Deity VO-7U. They were tuned for
+one speaker. Try your own voice with lamp control off.
+
+In a fresh checkout, after installing uv, run:
+
+```sh
+uv sync --python 3.12
+unzip -n ~/Downloads/LightVoiceNet-daily-v1.zip 'models/*' SHA256SUMS
+shasum -a 256 -c SHA256SUMS
+bash LightVoice/scripts/build-app.sh
+open LightVoice/dist/LightVoice.app
+```
+
+The SwiftUI app loads the downloaded checkpoints automatically. No recordings,
+credentials or device settings are included. To train your own model instead,
+start in a separate checkout without the downloaded weights.
+
+## Train from scratch
 
 Use macOS 13 or newer, Swift 5.9+ with the macOS SDK, uv and Python 3.12.
 Run from the repository root. The first dependency install requires internet access.
@@ -45,8 +64,8 @@ uv run python src/train_personal.py
 uv run python src/refine_personal.py
 ```
 
-The app prefers refined, then personal, then baseline weights. Optional microphone
-recheck models are not distributed. For a recognition-only CLI use
+The app prefers refined, then personal, then baseline weights. The daily release includes optional
+microphone recheck models. For a recognition-only CLI use
 `uv run python src/listen.py`. Some training and setup prompts are in Chinese.
 
 ## Optional lamp
