@@ -13,6 +13,10 @@ the SwiftUI integration.
 
 ## Try the pretrained model
 
+[![Hugging Face model](https://img.shields.io/badge/Hugging%20Face-LightVoiceNet-FFD21E?logo=huggingface&logoColor=black)](https://huggingface.co/LinusShyu/LightVoiceNet)
+
+[Explore the model on Hugging Face](https://huggingface.co/LinusShyu/LightVoiceNet) · MIT · 3 × 25,827 parameters
+
 [Download daily v1 · Safetensors](https://github.com/Linus-Shyu/LightVoiceNet/releases/download/daily-v1/LightVoiceNet-daily-v1.zip) · [Model card and WAV example](https://github.com/Linus-Shyu/LightVoiceNet/releases/tag/daily-v1)
 
 Each of the three CommandNet checkpoints has 25,827 parameters. The primary
